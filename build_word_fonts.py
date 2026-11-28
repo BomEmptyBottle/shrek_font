@@ -304,6 +304,21 @@ def glyph_lsb(glyph) -> int:
     return 0
 
 
+def transform_ttglyph(glyph, xf: Transform):
+    """Apply an affine Transform to a TrueType glyph and return a new TTGlyph."""
+    if glyph.numberOfContours == 0:
+        return make_empty_glyph()
+    pen = TTGlyphPen(None)
+    tpen = TransformPen(pen, xf)
+    glyph.draw(tpen, {})
+    return pen.glyph()
+
+
+def scale_ttglyph(glyph, factor: float):
+    """Scale a TrueType glyph uniformly around (0, 0)."""
+    return transform_ttglyph(glyph, Transform(factor, 0, 0, factor, 0, 0))
+
+
 def configure_and_save_ttf(
     out_path: Path,
     family_name: str,
@@ -314,13 +329,15 @@ def configure_and_save_ttf(
     hmtx_map: dict,
     colr_layers: dict | None = None,
     cpal_palette: list | None = None,
+    ascent: int = ASCENDER,
+    descent: int = DESCENDER,
 ):
     fb = FontBuilder(UPM, isTTF=True)
     fb.setupGlyphOrder(glyph_order)
     fb.setupCharacterMap(cmap)
     fb.setupGlyf(glyf_map)
     fb.setupHorizontalMetrics(hmtx_map)
-    fb.setupHorizontalHeader(ascent=ASCENDER, descent=DESCENDER)
+    fb.setupHorizontalHeader(ascent=ascent, descent=descent)
     fb.setupNameTable(
         {
             "familyName": family_name,
@@ -332,11 +349,11 @@ def configure_and_save_ttf(
         }
     )
     fb.setupOS2(
-        sTypoAscender=ASCENDER,
-        sTypoDescender=DESCENDER,
+        sTypoAscender=ascent,
+        sTypoDescender=descent,
         sTypoLineGap=100,
-        usWinAscent=ASCENDER,
-        usWinDescent=abs(DESCENDER),
+        usWinAscent=ascent,
+        usWinDescent=abs(descent),
         sxHeight=int(TARGET_CAP_H),
         sCapHeight=int(TARGET_CAP_H),
         usWeightClass=400,
@@ -512,9 +529,9 @@ def render_colr_preview(ttf_path: Path, out_png: Path):
                     canvas.paste(layer_img, (bx0, by0), Image.fromarray(mask_arr, "L"))
             cx += adv * px_scale
 
-    draw_text_line("АБВГДЕЁЖЗО", 50, 210, px_scale=0.16)
-    draw_text_line("Однажды, в царстве!", 50, 420, px_scale=0.145)
-    draw_text_line("Жила-была принцесса: . , ! ? - : ; #", 50, 545, px_scale=0.10)
+    draw_text_line("АБВГДЕЁЖЗО", 45, 195, px_scale=0.12)
+    draw_text_line("Однажды, в царстве!", 45, 390, px_scale=0.145)
+    draw_text_line("Жила-была принцесса: . , ! ? - : ; #", 45, 550, px_scale=0.115)
 
     tt.close()
     canvas.convert("RGB").save(out_png, "PNG")
@@ -550,6 +567,8 @@ def save_with_lock_fallback(
     hmtx_map: dict,
     colr_layers: dict | None = None,
     cpal_palette: list | None = None,
+    ascent: int = ASCENDER,
+    descent: int = DESCENDER,
 ):
     try:
         return configure_and_save_ttf(
@@ -562,6 +581,8 @@ def save_with_lock_fallback(
             hmtx_map,
             colr_layers=colr_layers,
             cpal_palette=cpal_palette,
+            ascent=ascent,
+            descent=descent,
         )
     except PermissionError:
         out = configure_and_save_ttf(
@@ -574,6 +595,8 @@ def save_with_lock_fallback(
             hmtx_map,
             colr_layers=colr_layers,
             cpal_palette=cpal_palette,
+            ascent=ascent,
+            descent=descent,
         )
         print(f"{primary_name} is locked by Windows/Word; saved to: {out}")
         return out
@@ -694,9 +717,25 @@ def main():
     validate_ttf(f2)
 
     # ---- FONT 3: ShrekCyrillicStorybook.ttf (Combined COLR v0 + CPAL Color Font) ----
+    # Dramatic drop-cap contrast: uppercase tile 1150 tall (-150..1000) vs lowercase blue scaled 0.66 (~462 cap height)
+    story_cap_size = 1150
+    story_cap_x = 20
+    story_cap_y = -150
+    story_cap_adv = 1220
+    s_cap = story_cap_size / 860.0
+    cap_xf = Transform(
+        s_cap,
+        0,
+        0,
+        s_cap,
+        story_cap_x - 20.0 * s_cap,
+        story_cap_y - (-60.0) * s_cap,
+    )
+    blue_scale = 0.66
+
     glyph_order_3 = [".notdef", "space"]
     glyf_3 = {".notdef": make_notdef_glyph(), "space": make_empty_glyph()}
-    hmtx_3 = {".notdef": (500, 60), "space": (320, 0)}
+    hmtx_3 = {".notdef": (500, 60), "space": (220, 0)}
     cmap_3 = {32: "space"}
     colr_3 = {}
     palette_3, get_color_idx_3 = build_palette_registry()
@@ -705,18 +744,24 @@ def main():
 
     for ch in ALPHABET:
         base_gname = f"cap_{ord(ch):04X}"
-        fallback_g = make_framed_capital_fallback(traced_blue[ch][0])
+        fallback_g = make_framed_capital_fallback(
+            traced_blue[ch][0],
+            size=story_cap_size,
+            x_off=story_cap_x,
+            y_bottom=story_cap_y,
+        )
         glyph_order_3.append(base_gname)
         glyf_3[base_gname] = fallback_g
-        hmtx_3[base_gname] = (920, glyph_lsb(fallback_g))
+        hmtx_3[base_gname] = (story_cap_adv, glyph_lsb(fallback_g))
         cmap_3[ord(ch)] = base_gname
 
         layer_entries = []
         for idx, (lglyph, rgba) in enumerate(traced_capitals[ch]):
             lname = f"{base_gname}_l{idx}"
+            scaled_lg = transform_ttglyph(lglyph, cap_xf)
             glyph_order_3.append(lname)
-            glyf_3[lname] = copy.deepcopy(lglyph)
-            hmtx_3[lname] = (920, glyph_lsb(lglyph))
+            glyf_3[lname] = scaled_lg
+            hmtx_3[lname] = (story_cap_adv, glyph_lsb(scaled_lg))
             layer_entries.append((lname, get_color_idx_3(rgba)))
         colr_3[base_gname] = layer_entries
 
@@ -724,30 +769,34 @@ def main():
         gname = f"blue_{ord(lo):04X}"
         lname = f"{gname}_c"
         g, adv = traced_blue[up]
-        lsb = glyph_lsb(g)
+        sg = scale_ttglyph(g, blue_scale)
+        sadv = max(160, int(round(adv * blue_scale)))
+        lsb = glyph_lsb(sg)
         glyph_order_3.append(gname)
-        glyf_3[gname] = copy.deepcopy(g)
-        hmtx_3[gname] = (adv, lsb)
+        glyf_3[gname] = copy.deepcopy(sg)
+        hmtx_3[gname] = (sadv, lsb)
         cmap_3[ord(lo)] = gname
 
         glyph_order_3.append(lname)
-        glyf_3[lname] = copy.deepcopy(g)
-        hmtx_3[lname] = (adv, lsb)
+        glyf_3[lname] = copy.deepcopy(sg)
+        hmtx_3[lname] = (sadv, lsb)
         colr_3[gname] = [(lname, indigo_idx)]
 
     for ch in PUNCT_FILES:
         gname = f"punct_{ord(ch):04X}"
         lname = f"{gname}_c"
         g, adv = traced_blue[ch]
-        lsb = glyph_lsb(g)
+        sg = scale_ttglyph(g, blue_scale)
+        sadv = max(160, int(round(adv * blue_scale)))
+        lsb = glyph_lsb(sg)
         glyph_order_3.append(gname)
-        glyf_3[gname] = copy.deepcopy(g)
-        hmtx_3[gname] = (adv, lsb)
+        glyf_3[gname] = copy.deepcopy(sg)
+        hmtx_3[gname] = (sadv, lsb)
         cmap_3[ord(ch)] = gname
 
         glyph_order_3.append(lname)
-        glyf_3[lname] = copy.deepcopy(g)
-        hmtx_3[lname] = (adv, lsb)
+        glyf_3[lname] = copy.deepcopy(sg)
+        hmtx_3[lname] = (sadv, lsb)
         colr_3[gname] = [(lname, indigo_idx)]
 
     cmap_3[ord("—")] = f"punct_{ord('-'):04X}"
@@ -766,6 +815,8 @@ def main():
         hmtx_3,
         colr_layers=colr_3,
         cpal_palette=palette_3,
+        ascent=1060,
+        descent=-220,
     )
     validate_ttf(f3)
 
