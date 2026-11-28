@@ -541,5 +541,10 @@
     "godot/shrek_cyrillic_blue.fnt",
     "godot/shrek_cyrillic_capitals.fnt",
     "godot/shrek_cyrillic_combined.fnt"
+  ],
+  "windows_fonts": [
+    "windows_fonts/ShrekCyrillicBlue.ttf",
+    "windows_fonts/ShrekCyrillicCapitals.ttf",
+    "windows_fonts/ShrekCyrillicStorybook.ttf"
   ]
 }
