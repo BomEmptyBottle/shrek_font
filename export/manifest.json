@@ -1,0 +1,545 @@
+{
+  "alphabet": [
+    "А",
+    "Б",
+    "В",
+    "Г",
+    "Д",
+    "Е",
+    "Ё",
+    "Ж",
+    "З",
+    "И",
+    "Й",
+    "К",
+    "Л",
+    "М",
+    "Н",
+    "О",
+    "П",
+    "Р",
+    "С",
+    "Т",
+    "У",
+    "Ф",
+    "Х",
+    "Ц",
+    "Ч",
+    "Ш",
+    "Щ",
+    "Ъ",
+    "Ы",
+    "Ь",
+    "Э",
+    "Ю",
+    "Я"
+  ],
+  "punctuation": [
+    ".",
+    ",",
+    "!",
+    "?",
+    "-",
+    ":",
+    ";",
+    "#"
+  ],
+  "count": {
+    "capitals": 33,
+    "blue": 41
+  },
+  "capitals": {
+    "А": {
+      "file": "capitals/А.png",
+      "unicode": "U+0410",
+      "width": 256,
+      "height": 256
+    },
+    "Б": {
+      "file": "capitals/Б.png",
+      "unicode": "U+0411",
+      "width": 256,
+      "height": 256
+    },
+    "В": {
+      "file": "capitals/В.png",
+      "unicode": "U+0412",
+      "width": 256,
+      "height": 256
+    },
+    "Г": {
+      "file": "capitals/Г.png",
+      "unicode": "U+0413",
+      "width": 256,
+      "height": 256
+    },
+    "Д": {
+      "file": "capitals/Д.png",
+      "unicode": "U+0414",
+      "width": 256,
+      "height": 256
+    },
+    "Е": {
+      "file": "capitals/Е.png",
+      "unicode": "U+0415",
+      "width": 256,
+      "height": 256
+    },
+    "Ё": {
+      "file": "capitals/Ё.png",
+      "unicode": "U+0401",
+      "width": 256,
+      "height": 256
+    },
+    "Ж": {
+      "file": "capitals/Ж.png",
+      "unicode": "U+0416",
+      "width": 256,
+      "height": 256
+    },
+    "З": {
+      "file": "capitals/З.png",
+      "unicode": "U+0417",
+      "width": 256,
+      "height": 256
+    },
+    "И": {
+      "file": "capitals/И.png",
+      "unicode": "U+0418",
+      "width": 256,
+      "height": 256
+    },
+    "Й": {
+      "file": "capitals/Й.png",
+      "unicode": "U+0419",
+      "width": 256,
+      "height": 256
+    },
+    "К": {
+      "file": "capitals/К.png",
+      "unicode": "U+041A",
+      "width": 256,
+      "height": 256
+    },
+    "Л": {
+      "file": "capitals/Л.png",
+      "unicode": "U+041B",
+      "width": 256,
+      "height": 256
+    },
+    "М": {
+      "file": "capitals/М.png",
+      "unicode": "U+041C",
+      "width": 256,
+      "height": 256
+    },
+    "Н": {
+      "file": "capitals/Н.png",
+      "unicode": "U+041D",
+      "width": 256,
+      "height": 256
+    },
+    "О": {
+      "file": "capitals/О.png",
+      "unicode": "U+041E",
+      "width": 256,
+      "height": 256
+    },
+    "П": {
+      "file": "capitals/П.png",
+      "unicode": "U+041F",
+      "width": 256,
+      "height": 256
+    },
+    "Р": {
+      "file": "capitals/Р.png",
+      "unicode": "U+0420",
+      "width": 256,
+      "height": 256
+    },
+    "С": {
+      "file": "capitals/С.png",
+      "unicode": "U+0421",
+      "width": 256,
+      "height": 256
+    },
+    "Т": {
+      "file": "capitals/Т.png",
+      "unicode": "U+0422",
+      "width": 256,
+      "height": 256
+    },
+    "У": {
+      "file": "capitals/У.png",
+      "unicode": "U+0423",
+      "width": 256,
+      "height": 256
+    },
+    "Ф": {
+      "file": "capitals/Ф.png",
+      "unicode": "U+0424",
+      "width": 256,
+      "height": 256
+    },
+    "Х": {
+      "file": "capitals/Х.png",
+      "unicode": "U+0425",
+      "width": 256,
+      "height": 256
+    },
+    "Ц": {
+      "file": "capitals/Ц.png",
+      "unicode": "U+0426",
+      "width": 256,
+      "height": 256
+    },
+    "Ч": {
+      "file": "capitals/Ч.png",
+      "unicode": "U+0427",
+      "width": 256,
+      "height": 256
+    },
+    "Ш": {
+      "file": "capitals/Ш.png",
+      "unicode": "U+0428",
+      "width": 256,
+      "height": 256
+    },
+    "Щ": {
+      "file": "capitals/Щ.png",
+      "unicode": "U+0429",
+      "width": 256,
+      "height": 256
+    },
+    "Ъ": {
+      "file": "capitals/Ъ.png",
+      "unicode": "U+042A",
+      "width": 256,
+      "height": 256
+    },
+    "Ы": {
+      "file": "capitals/Ы.png",
+      "unicode": "U+042B",
+      "width": 256,
+      "height": 256
+    },
+    "Ь": {
+      "file": "capitals/Ь.png",
+      "unicode": "U+042C",
+      "width": 256,
+      "height": 256
+    },
+    "Э": {
+      "file": "capitals/Э.png",
+      "unicode": "U+042D",
+      "width": 256,
+      "height": 256
+    },
+    "Ю": {
+      "file": "capitals/Ю.png",
+      "unicode": "U+042E",
+      "width": 256,
+      "height": 256
+    },
+    "Я": {
+      "file": "capitals/Я.png",
+      "unicode": "U+042F",
+      "width": 256,
+      "height": 256
+    }
+  },
+  "blue": {
+    "А": {
+      "file": "blue/А.png",
+      "unicode": "U+0410",
+      "width": 188,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Б": {
+      "file": "blue/Б.png",
+      "unicode": "U+0411",
+      "width": 156,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "В": {
+      "file": "blue/В.png",
+      "unicode": "U+0412",
+      "width": 155,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Г": {
+      "file": "blue/Г.png",
+      "unicode": "U+0413",
+      "width": 138,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Д": {
+      "file": "blue/Д.png",
+      "unicode": "U+0414",
+      "width": 167,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Е": {
+      "file": "blue/Е.png",
+      "unicode": "U+0415",
+      "width": 154,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Ё": {
+      "file": "blue/Ё.png",
+      "unicode": "U+0401",
+      "width": 149,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Ж": {
+      "file": "blue/Ж.png",
+      "unicode": "U+0416",
+      "width": 237,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "З": {
+      "file": "blue/З.png",
+      "unicode": "U+0417",
+      "width": 148,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "И": {
+      "file": "blue/И.png",
+      "unicode": "U+0418",
+      "width": 193,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Й": {
+      "file": "blue/Й.png",
+      "unicode": "U+0419",
+      "width": 191,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "К": {
+      "file": "blue/К.png",
+      "unicode": "U+041A",
+      "width": 180,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Л": {
+      "file": "blue/Л.png",
+      "unicode": "U+041B",
+      "width": 186,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "М": {
+      "file": "blue/М.png",
+      "unicode": "U+041C",
+      "width": 225,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Н": {
+      "file": "blue/Н.png",
+      "unicode": "U+041D",
+      "width": 185,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "О": {
+      "file": "blue/О.png",
+      "unicode": "U+041E",
+      "width": 180,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "П": {
+      "file": "blue/П.png",
+      "unicode": "U+041F",
+      "width": 188,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Р": {
+      "file": "blue/Р.png",
+      "unicode": "U+0420",
+      "width": 158,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "С": {
+      "file": "blue/С.png",
+      "unicode": "U+0421",
+      "width": 165,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Т": {
+      "file": "blue/Т.png",
+      "unicode": "U+0422",
+      "width": 177,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "У": {
+      "file": "blue/У.png",
+      "unicode": "U+0423",
+      "width": 183,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Ф": {
+      "file": "blue/Ф.png",
+      "unicode": "U+0424",
+      "width": 198,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Х": {
+      "file": "blue/Х.png",
+      "unicode": "U+0425",
+      "width": 178,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Ц": {
+      "file": "blue/Ц.png",
+      "unicode": "U+0426",
+      "width": 171,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Ч": {
+      "file": "blue/Ч.png",
+      "unicode": "U+0427",
+      "width": 171,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Ш": {
+      "file": "blue/Ш.png",
+      "unicode": "U+0428",
+      "width": 224,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Щ": {
+      "file": "blue/Щ.png",
+      "unicode": "U+0429",
+      "width": 214,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Ъ": {
+      "file": "blue/Ъ.png",
+      "unicode": "U+042A",
+      "width": 168,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Ы": {
+      "file": "blue/Ы.png",
+      "unicode": "U+042B",
+      "width": 184,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Ь": {
+      "file": "blue/Ь.png",
+      "unicode": "U+042C",
+      "width": 136,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Э": {
+      "file": "blue/Э.png",
+      "unicode": "U+042D",
+      "width": 152,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Ю": {
+      "file": "blue/Ю.png",
+      "unicode": "U+042E",
+      "width": 200,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Я": {
+      "file": "blue/Я.png",
+      "unicode": "U+042F",
+      "width": 149,
+      "height": 224,
+      "baseline_y": 188
+    },
+    ".": {
+      "file": "blue/punct_period.png",
+      "unicode": "U+002E",
+      "width": 59,
+      "height": 224,
+      "baseline_y": 188
+    },
+    ",": {
+      "file": "blue/punct_comma.png",
+      "unicode": "U+002C",
+      "width": 57,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "!": {
+      "file": "blue/punct_exclamation.png",
+      "unicode": "U+0021",
+      "width": 58,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "?": {
+      "file": "blue/punct_question.png",
+      "unicode": "U+003F",
+      "width": 118,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "-": {
+      "file": "blue/punct_hyphen.png",
+      "unicode": "U+002D",
+      "width": 123,
+      "height": 224,
+      "baseline_y": 188
+    },
+    ":": {
+      "file": "blue/punct_colon.png",
+      "unicode": "U+003A",
+      "width": 66,
+      "height": 224,
+      "baseline_y": 188
+    },
+    ";": {
+      "file": "blue/punct_semicolon.png",
+      "unicode": "U+003B",
+      "width": 63,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "#": {
+      "file": "blue/punct_hash.png",
+      "unicode": "U+0023",
+      "width": 160,
+      "height": 224,
+      "baseline_y": 188
+    }
+  },
+  "godot_fonts": [
+    "godot/shrek_cyrillic_blue.fnt",
+    "godot/shrek_cyrillic_capitals.fnt",
+    "godot/shrek_cyrillic_combined.fnt"
+  ]
+}
