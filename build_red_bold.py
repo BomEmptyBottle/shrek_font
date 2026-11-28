@@ -6,8 +6,13 @@ from PIL import Image, ImageFilter
 
 from build_font import (
     ALPHABET,
+    DIGITS,
     EXPORT_DIR,
     GODOT_DIR,
+    LATIN_ALPHABET,
+    LATIN_LOWER,
+    LATIN_SHARED_MAP,
+    LATIN_UNIQUE,
     LOWER_ALPHABET,
     PREVIEW_DIR,
     PUNCT_FILENAMES,
@@ -132,12 +137,31 @@ def build_red_bold_previews(capitals: dict, blues: dict, red_bolds: dict):
     # Line 1: Red Bold "ДНАЖДЫ" next to illuminated "О" (like "ONCE" next to "O")
     draw_glyph_run("ДНАЖДЫ", 360, 212, scale=0.72, mode="red_bold")
     # Line 2: Paragraph text next to bottom of drop-cap
-    draw_glyph_run("В далёком сказочном", 360, 326, scale=0.42, mode="paragraph")
-    # Line 3 & 4: Full-width paragraph with Red Bold capital "Ж" and blue body
-    draw_glyph_run("царстве: Жила-была", 70, 445, scale=0.42, mode="paragraph")
-    draw_glyph_run("Прекрасная Принцесса!", 70, 560, scale=0.42, mode="paragraph")
+    draw_glyph_run("В далёком сказочном", 360, 326, scale=0.40, mode="paragraph")
+    # Line 3 & 4: Full-width paragraph with Red Bold capitals, Cyrillic, Latin & Digits
+    draw_glyph_run("царстве: Жила Принцесса!", 70, 442, scale=0.39, mode="paragraph")
+    draw_glyph_run("Once upon a time 2026!", 70, 558, scale=0.40, mode="paragraph")
 
     page.convert("RGB").save(PREVIEW_DIR / "sample_storybook_3styles_preview.png", "PNG")
+
+    # 3. Latin + Digits Red Bold sheet
+    ld_order = LATIN_ALPHABET + DIGITS
+    cols3, rows3 = 6, 6
+    w3 = margin * 2 + cols3 * cell_w + (cols3 - 1) * gap
+    h3 = margin * 2 + rows3 * cell_h + (rows3 - 1) * gap
+    bg3 = make_parchment(w3, h3)
+    for idx, ch in enumerate(ld_order):
+        r, c = divmod(idx, cols3)
+        im = red_bolds[ch]
+        scale = min(1.0, (cell_w - 10) / max(1, im.size[0]), (cell_h - 10) / max(1, im.size[1]))
+        im_s = im.resize(
+            (max(1, int(im.size[0] * scale)), max(1, int(im.size[1] * scale))),
+            Image.Resampling.LANCZOS,
+        )
+        ox = margin + c * (cell_w + gap) + (cell_w - im_s.size[0]) // 2
+        oy = margin + r * (cell_h + gap) + (cell_h - im_s.size[1]) // 2
+        bg3.alpha_composite(im_s, (ox, oy))
+    bg3.convert("RGB").save(PREVIEW_DIR / "latin_digits_red_bold_sheet.png", "PNG")
 
 
 def main():
@@ -145,16 +169,24 @@ def main():
     GODOT_DIR.mkdir(parents=True, exist_ok=True)
     PREVIEW_DIR.mkdir(parents=True, exist_ok=True)
 
-    capitals = {ch: Image.open(CAPITALS_DIR / f"{ch}.png").convert("RGBA") for ch in ALPHABET}
+    all_cap_keys = ALPHABET + LATIN_ALPHABET + DIGITS
+    capitals = {ch: Image.open(CAPITALS_DIR / f"{ch}.png").convert("RGBA") for ch in all_cap_keys}
     blues = {}
     red_bolds = {}
 
-    for ch in ALPHABET:
+    unique_alpha_digits = ALPHABET + LATIN_UNIQUE + DIGITS
+    for ch in unique_alpha_digits:
         src = BLUE_DIR / f"{ch}.png"
         blues[ch] = Image.open(src).convert("RGBA")
         rb = make_red_bold_glyph(src)
         red_bolds[ch] = rb
         rb.save(RED_BOLD_DIR / f"{ch}.png", "PNG")
+
+    # Save shared Latin lookalikes (A, B, C, E, H, K, M, O, P, T, X)
+    for lat_ch, cyr_ch in LATIN_SHARED_MAP.items():
+        blues[lat_ch] = blues[cyr_ch]
+        red_bolds[lat_ch] = red_bolds[cyr_ch]
+        red_bolds[lat_ch].save(RED_BOLD_DIR / f"{lat_ch}.png", "PNG")
 
     for ch, fname in PUNCT_FILENAMES.items():
         src = BLUE_DIR / f"{fname}.png"
@@ -163,14 +195,24 @@ def main():
         red_bolds[ch] = rb
         rb.save(RED_BOLD_DIR / f"{fname}.png", "PNG")
 
+    unique_red_map = {
+        ch: red_bolds[ch]
+        for ch in unique_alpha_digits + [p for p, _, _, _ in PUNCTUATION_SPECS]
+    }
+
     lower_to_upper = {lo: up for up, lo in zip(ALPHABET, LOWER_ALPHABET)}
     red_aliases = dict(lower_to_upper)
+    for lat_up, lat_lo in zip(LATIN_ALPHABET, LATIN_LOWER):
+        src_ch = LATIN_SHARED_MAP.get(lat_up, lat_up)
+        if lat_up != src_ch:
+            red_aliases[lat_up] = src_ch
+        red_aliases[lat_lo] = src_ch
     red_aliases["—"] = "-"
     red_aliases["–"] = "-"
 
     pack_bmfont(
         "shrek_cyrillic_red_bold",
-        red_bolds,
+        unique_red_map,
         line_height=224,
         base=188,
         space_advance=72,
@@ -178,14 +220,26 @@ def main():
         extra_aliases=red_aliases,
     )
 
-    # Paragraph font: UPPERCASE -> Red Bold, lowercase & punctuation -> Blue
+    # Paragraph font: UPPERCASE -> Red Bold, lowercase & digits & punctuation -> Blue
     para_map = {}
     for up, lo in zip(ALPHABET, LOWER_ALPHABET):
         para_map[up] = red_bolds[up]
         para_map[lo] = blues[up]
+    for up, lo in zip(LATIN_UNIQUE, [c.lower() for c in LATIN_UNIQUE]):
+        para_map[up] = red_bolds[up]
+        para_map[lo] = blues[up]
+    for d in DIGITS:
+        para_map[d] = blues[d]
     for ch, _, _, _ in PUNCTUATION_SPECS:
         if ch in blues:
             para_map[ch] = blues[ch]
+    para_aliases = {}
+    for lat_up, cyr_up in LATIN_SHARED_MAP.items():
+        para_aliases[lat_up] = cyr_up
+        para_aliases[lat_up.lower()] = cyr_up.lower()
+    para_aliases["—"] = "-"
+    para_aliases["–"] = "-"
+
     pack_bmfont(
         "shrek_cyrillic_paragraph",
         para_map,
@@ -193,13 +247,13 @@ def main():
         base=188,
         space_advance=72,
         out_dir=GODOT_DIR,
-        extra_aliases={"—": "-", "–": "-"},
+        extra_aliases=para_aliases,
     )
 
     # Update manifest.json
     manifest_path = EXPORT_DIR / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    keys = ALPHABET + [ch for ch, _, _, _ in PUNCTUATION_SPECS if ch in red_bolds]
+    keys = all_cap_keys + [ch for ch, _, _, _ in PUNCTUATION_SPECS if ch in red_bolds]
     manifest["count"] = {
         "capitals": len(capitals),
         "blue": len(blues),
@@ -225,7 +279,7 @@ def main():
     )
 
     build_red_bold_previews(capitals, blues, red_bolds)
-    print(f"SUCCESS: Exported {len(keys)} red_bold PNGs, 2 new Godot BMFonts, and 2 previews.")
+    print(f"SUCCESS: Exported {len(keys)} red_bold PNGs, 2 new Godot BMFonts, and 3 previews.")
 
 
 if __name__ == "__main__":

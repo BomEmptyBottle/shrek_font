@@ -28,6 +28,24 @@ PREVIEW_DIR = EXPORT_DIR / "previews"
 
 ALPHABET = list("АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ")
 LOWER_ALPHABET = list("абвгдеёжзийклмнопрстуфхцчшщъыьэюя")
+LATIN_ALPHABET = list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+LATIN_LOWER = list("abcdefghijklmnopqrstuvwxyz")
+LATIN_UNIQUE = list("DFGIJLNQRSUVWYZ")
+LATIN_SHARED_MAP = {
+    "A": "А",
+    "B": "В",
+    "C": "С",
+    "E": "Е",
+    "H": "Н",
+    "K": "К",
+    "M": "М",
+    "O": "О",
+    "P": "Р",
+    "T": "Т",
+    "X": "Х",
+}
+DIGITS = list("0123456789")
+UNIQUE_SYMBOLS = ALPHABET + LATIN_UNIQUE + DIGITS
 PUNCT_FILES = {
     ".": "punct_period.png",
     ",": "punct_comma.png",
@@ -529,9 +547,9 @@ def render_colr_preview(ttf_path: Path, out_png: Path):
                     canvas.paste(layer_img, (bx0, by0), Image.fromarray(mask_arr, "L"))
             cx += adv * px_scale
 
-    draw_text_line("АБВГДЕЁЖЗО", 45, 195, px_scale=0.12)
-    draw_text_line("Однажды, в царстве!", 45, 390, px_scale=0.145)
-    draw_text_line("Жила-была принцесса: . , ! ? - : ; #", 45, 550, px_scale=0.115)
+    draw_text_line("АБВГДЕЁЖЗ012", 45, 195, px_scale=0.115)
+    draw_text_line("Once, в царстве 2026!", 45, 390, px_scale=0.14)
+    draw_text_line("Жила принцесса: 0123456789 . , ! ?", 45, 550, px_scale=0.105)
 
     tt.close()
     canvas.convert("RGB").save(out_png, "PNG")
@@ -606,19 +624,19 @@ def main():
     WIN_FONTS_DIR.mkdir(parents=True, exist_ok=True)
     PREVIEW_DIR.mkdir(parents=True, exist_ok=True)
 
-    print("Tracing 41 blue glyphs to vector outlines...")
+    print(f"Tracing {len(UNIQUE_SYMBOLS) + len(PUNCT_FILES)} blue glyphs to vector outlines...")
     traced_blue = {}
-    for ch in ALPHABET:
+    for ch in UNIQUE_SYMBOLS:
         traced_blue[ch] = trace_blue_to_ttglyph(BLUE_DIR / f"{ch}.png")
     for ch, fname in PUNCT_FILES.items():
         traced_blue[ch] = trace_blue_to_ttglyph(BLUE_DIR / fname)
 
-    print("Tracing 33 illuminated capitals into COLR v0 multi-layer vectors...")
+    print(f"Tracing {len(UNIQUE_SYMBOLS)} illuminated capitals/digits into COLR v0 multi-layer vectors...")
     traced_capitals = {}
-    for ch in ALPHABET:
+    for ch in UNIQUE_SYMBOLS:
         traced_capitals[ch] = trace_capital_to_colr_layers(CAPITALS_DIR / f"{ch}.png")
     total_cap_layers = sum(len(v) for v in traced_capitals.values())
-    print(f"Total capital vector layers across 33 letters: {total_cap_layers}")
+    print(f"Total capital vector layers across {len(UNIQUE_SYMBOLS)} tiles: {total_cap_layers}")
 
     # ---- FONT 1: ShrekCyrillicBlue.ttf (Pure Vector TTF for Word) ----
     glyph_order_1 = [".notdef", "space"]
@@ -626,7 +644,7 @@ def main():
     hmtx_1 = {".notdef": (500, 60), "space": (320, 0)}
     cmap_1 = {32: "space"}
 
-    for ch in ALPHABET:
+    for ch in UNIQUE_SYMBOLS:
         gname = f"uni{ord(ch):04X}"
         g, adv = traced_blue[ch]
         glyph_order_1.append(gname)
@@ -635,6 +653,11 @@ def main():
         cmap_1[ord(ch)] = gname
     for up, lo in zip(ALPHABET, LOWER_ALPHABET):
         cmap_1[ord(lo)] = f"uni{ord(up):04X}"
+    for lat_up, lat_lo in zip(LATIN_ALPHABET, LATIN_LOWER):
+        src_ch = LATIN_SHARED_MAP.get(lat_up, lat_up)
+        gname = f"uni{ord(src_ch):04X}"
+        cmap_1[ord(lat_up)] = gname
+        cmap_1[ord(lat_lo)] = gname
 
     for ch in PUNCT_FILES:
         gname = f"uni{ord(ch):04X}"
@@ -680,7 +703,7 @@ def main():
     colr_2 = {}
     palette_2, get_color_idx_2 = build_palette_registry()
 
-    for ch in ALPHABET:
+    for ch in UNIQUE_SYMBOLS:
         base_gname = f"cap_{ord(ch):04X}"
         fallback_g = make_framed_capital_fallback(traced_blue[ch][0])
         glyph_order_2.append(base_gname)
@@ -699,6 +722,11 @@ def main():
 
     for up, lo in zip(ALPHABET, LOWER_ALPHABET):
         cmap_2[ord(lo)] = f"cap_{ord(up):04X}"
+    for lat_up, lat_lo in zip(LATIN_ALPHABET, LATIN_LOWER):
+        src_ch = LATIN_SHARED_MAP.get(lat_up, lat_up)
+        gname = f"cap_{ord(src_ch):04X}"
+        cmap_2[ord(lat_up)] = gname
+        cmap_2[ord(lat_lo)] = gname
 
     f2 = save_with_lock_fallback(
         "ShrekCyrillicCapitals.ttf",
@@ -742,7 +770,7 @@ def main():
     indigo_rgba = (59 / 255.0, 66 / 255.0, 112 / 255.0, 1.0)
     indigo_idx = get_color_idx_3(indigo_rgba)
 
-    for ch in ALPHABET:
+    for ch in ALPHABET + LATIN_UNIQUE:
         base_gname = f"cap_{ord(ch):04X}"
         fallback_g = make_framed_capital_fallback(
             traced_blue[ch][0],
@@ -765,6 +793,9 @@ def main():
             layer_entries.append((lname, get_color_idx_3(rgba)))
         colr_3[base_gname] = layer_entries
 
+    for lat_up, cyr_up in LATIN_SHARED_MAP.items():
+        cmap_3[ord(lat_up)] = f"cap_{ord(cyr_up):04X}"
+
     for up, lo in zip(ALPHABET, LOWER_ALPHABET):
         gname = f"blue_{ord(lo):04X}"
         lname = f"{gname}_c"
@@ -776,6 +807,44 @@ def main():
         glyf_3[gname] = copy.deepcopy(sg)
         hmtx_3[gname] = (sadv, lsb)
         cmap_3[ord(lo)] = gname
+
+        glyph_order_3.append(lname)
+        glyf_3[lname] = copy.deepcopy(sg)
+        hmtx_3[lname] = (sadv, lsb)
+        colr_3[gname] = [(lname, indigo_idx)]
+
+    for lat_up in LATIN_UNIQUE:
+        lat_lo = lat_up.lower()
+        gname = f"blue_{ord(lat_lo):04X}"
+        lname = f"{gname}_c"
+        g, adv = traced_blue[lat_up]
+        sg = scale_ttglyph(g, blue_scale)
+        sadv = max(160, int(round(adv * blue_scale)))
+        lsb = glyph_lsb(sg)
+        glyph_order_3.append(gname)
+        glyf_3[gname] = copy.deepcopy(sg)
+        hmtx_3[gname] = (sadv, lsb)
+        cmap_3[ord(lat_lo)] = gname
+
+        glyph_order_3.append(lname)
+        glyf_3[lname] = copy.deepcopy(sg)
+        hmtx_3[lname] = (sadv, lsb)
+        colr_3[gname] = [(lname, indigo_idx)]
+
+    for lat_up, cyr_up in LATIN_SHARED_MAP.items():
+        cmap_3[ord(lat_up.lower())] = f"blue_{ord(cyr_up.lower()):04X}"
+
+    for ch in DIGITS:
+        gname = f"digit_{ord(ch):04X}"
+        lname = f"{gname}_c"
+        g, adv = traced_blue[ch]
+        sg = scale_ttglyph(g, blue_scale)
+        sadv = max(160, int(round(adv * blue_scale)))
+        lsb = glyph_lsb(sg)
+        glyph_order_3.append(gname)
+        glyf_3[gname] = copy.deepcopy(sg)
+        hmtx_3[gname] = (sadv, lsb)
+        cmap_3[ord(ch)] = gname
 
         glyph_order_3.append(lname)
         glyf_3[lname] = copy.deepcopy(sg)
@@ -823,17 +892,18 @@ def main():
     update_manifest(f1.name, f2.name, f3.name)
 
     # ---- Render verification previews ----
-    preview = Image.new("RGB", (1500, 560), (235, 226, 198))
+    preview = Image.new("RGB", (1500, 680), (235, 226, 198))
     draw = ImageDraw.Draw(preview)
     lines = [
         "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ",
-        "абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789",
         "Однажды, в далёком царстве: жила-была принцесса!",
-        "Знаки: . , ! ? - : ; # — тест вектора!",
+        "Once upon a time 2026: . , ! ? - : ; #",
+        "Цифры и знаки: 0 1 2 3 4 5 6 7 8 9 — тест!",
     ]
     y = 40
     for line in lines:
-        f_sz = 46 if len(line) > 36 else 54
+        f_sz = 44 if len(line) > 35 else 52
         fp = ImageFont.truetype(str(f1), size=f_sz)
         draw.text((40, y), line, font=fp, fill=(59, 66, 112))
         y += 120

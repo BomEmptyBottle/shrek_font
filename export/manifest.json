@@ -34,6 +34,46 @@
     "Ю",
     "Я"
   ],
+  "latin": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z"
+  ],
+  "digits": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
   "punctuation": [
     ".",
     ",",
@@ -45,9 +85,9 @@
     "#"
   ],
   "count": {
-    "capitals": 33,
-    "blue": 41,
-    "red_bold": 41
+    "capitals": 69,
+    "blue": 77,
+    "red_bold": 77
   },
   "capitals": {
     "А": {
@@ -245,6 +285,222 @@
     "Я": {
       "file": "capitals/Я.png",
       "unicode": "U+042F",
+      "width": 256,
+      "height": 256
+    },
+    "A": {
+      "file": "capitals/A.png",
+      "unicode": "U+0041",
+      "width": 256,
+      "height": 256
+    },
+    "B": {
+      "file": "capitals/B.png",
+      "unicode": "U+0042",
+      "width": 256,
+      "height": 256
+    },
+    "C": {
+      "file": "capitals/C.png",
+      "unicode": "U+0043",
+      "width": 256,
+      "height": 256
+    },
+    "D": {
+      "file": "capitals/D.png",
+      "unicode": "U+0044",
+      "width": 256,
+      "height": 256
+    },
+    "E": {
+      "file": "capitals/E.png",
+      "unicode": "U+0045",
+      "width": 256,
+      "height": 256
+    },
+    "F": {
+      "file": "capitals/F.png",
+      "unicode": "U+0046",
+      "width": 256,
+      "height": 256
+    },
+    "G": {
+      "file": "capitals/G.png",
+      "unicode": "U+0047",
+      "width": 256,
+      "height": 256
+    },
+    "H": {
+      "file": "capitals/H.png",
+      "unicode": "U+0048",
+      "width": 256,
+      "height": 256
+    },
+    "I": {
+      "file": "capitals/I.png",
+      "unicode": "U+0049",
+      "width": 256,
+      "height": 256
+    },
+    "J": {
+      "file": "capitals/J.png",
+      "unicode": "U+004A",
+      "width": 256,
+      "height": 256
+    },
+    "K": {
+      "file": "capitals/K.png",
+      "unicode": "U+004B",
+      "width": 256,
+      "height": 256
+    },
+    "L": {
+      "file": "capitals/L.png",
+      "unicode": "U+004C",
+      "width": 256,
+      "height": 256
+    },
+    "M": {
+      "file": "capitals/M.png",
+      "unicode": "U+004D",
+      "width": 256,
+      "height": 256
+    },
+    "N": {
+      "file": "capitals/N.png",
+      "unicode": "U+004E",
+      "width": 256,
+      "height": 256
+    },
+    "O": {
+      "file": "capitals/O.png",
+      "unicode": "U+004F",
+      "width": 256,
+      "height": 256
+    },
+    "P": {
+      "file": "capitals/P.png",
+      "unicode": "U+0050",
+      "width": 256,
+      "height": 256
+    },
+    "Q": {
+      "file": "capitals/Q.png",
+      "unicode": "U+0051",
+      "width": 256,
+      "height": 256
+    },
+    "R": {
+      "file": "capitals/R.png",
+      "unicode": "U+0052",
+      "width": 256,
+      "height": 256
+    },
+    "S": {
+      "file": "capitals/S.png",
+      "unicode": "U+0053",
+      "width": 256,
+      "height": 256
+    },
+    "T": {
+      "file": "capitals/T.png",
+      "unicode": "U+0054",
+      "width": 256,
+      "height": 256
+    },
+    "U": {
+      "file": "capitals/U.png",
+      "unicode": "U+0055",
+      "width": 256,
+      "height": 256
+    },
+    "V": {
+      "file": "capitals/V.png",
+      "unicode": "U+0056",
+      "width": 256,
+      "height": 256
+    },
+    "W": {
+      "file": "capitals/W.png",
+      "unicode": "U+0057",
+      "width": 256,
+      "height": 256
+    },
+    "X": {
+      "file": "capitals/X.png",
+      "unicode": "U+0058",
+      "width": 256,
+      "height": 256
+    },
+    "Y": {
+      "file": "capitals/Y.png",
+      "unicode": "U+0059",
+      "width": 256,
+      "height": 256
+    },
+    "Z": {
+      "file": "capitals/Z.png",
+      "unicode": "U+005A",
+      "width": 256,
+      "height": 256
+    },
+    "0": {
+      "file": "capitals/0.png",
+      "unicode": "U+0030",
+      "width": 256,
+      "height": 256
+    },
+    "1": {
+      "file": "capitals/1.png",
+      "unicode": "U+0031",
+      "width": 256,
+      "height": 256
+    },
+    "2": {
+      "file": "capitals/2.png",
+      "unicode": "U+0032",
+      "width": 256,
+      "height": 256
+    },
+    "3": {
+      "file": "capitals/3.png",
+      "unicode": "U+0033",
+      "width": 256,
+      "height": 256
+    },
+    "4": {
+      "file": "capitals/4.png",
+      "unicode": "U+0034",
+      "width": 256,
+      "height": 256
+    },
+    "5": {
+      "file": "capitals/5.png",
+      "unicode": "U+0035",
+      "width": 256,
+      "height": 256
+    },
+    "6": {
+      "file": "capitals/6.png",
+      "unicode": "U+0036",
+      "width": 256,
+      "height": 256
+    },
+    "7": {
+      "file": "capitals/7.png",
+      "unicode": "U+0037",
+      "width": 256,
+      "height": 256
+    },
+    "8": {
+      "file": "capitals/8.png",
+      "unicode": "U+0038",
+      "width": 256,
+      "height": 256
+    },
+    "9": {
+      "file": "capitals/9.png",
+      "unicode": "U+0039",
       "width": 256,
       "height": 256
     }
@@ -481,6 +737,258 @@
       "height": 224,
       "baseline_y": 188
     },
+    "A": {
+      "file": "blue/A.png",
+      "unicode": "U+0041",
+      "width": 188,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "B": {
+      "file": "blue/B.png",
+      "unicode": "U+0042",
+      "width": 155,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "C": {
+      "file": "blue/C.png",
+      "unicode": "U+0043",
+      "width": 165,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "D": {
+      "file": "blue/D.png",
+      "unicode": "U+0044",
+      "width": 181,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "E": {
+      "file": "blue/E.png",
+      "unicode": "U+0045",
+      "width": 154,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "F": {
+      "file": "blue/F.png",
+      "unicode": "U+0046",
+      "width": 115,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "G": {
+      "file": "blue/G.png",
+      "unicode": "U+0047",
+      "width": 171,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "H": {
+      "file": "blue/H.png",
+      "unicode": "U+0048",
+      "width": 185,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "I": {
+      "file": "blue/I.png",
+      "unicode": "U+0049",
+      "width": 78,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "J": {
+      "file": "blue/J.png",
+      "unicode": "U+004A",
+      "width": 74,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "K": {
+      "file": "blue/K.png",
+      "unicode": "U+004B",
+      "width": 180,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "L": {
+      "file": "blue/L.png",
+      "unicode": "U+004C",
+      "width": 144,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "M": {
+      "file": "blue/M.png",
+      "unicode": "U+004D",
+      "width": 225,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "N": {
+      "file": "blue/N.png",
+      "unicode": "U+004E",
+      "width": 185,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "O": {
+      "file": "blue/O.png",
+      "unicode": "U+004F",
+      "width": 180,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "P": {
+      "file": "blue/P.png",
+      "unicode": "U+0050",
+      "width": 158,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Q": {
+      "file": "blue/Q.png",
+      "unicode": "U+0051",
+      "width": 186,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "R": {
+      "file": "blue/R.png",
+      "unicode": "U+0052",
+      "width": 177,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "S": {
+      "file": "blue/S.png",
+      "unicode": "U+0053",
+      "width": 150,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "T": {
+      "file": "blue/T.png",
+      "unicode": "U+0054",
+      "width": 177,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "U": {
+      "file": "blue/U.png",
+      "unicode": "U+0055",
+      "width": 178,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "V": {
+      "file": "blue/V.png",
+      "unicode": "U+0056",
+      "width": 193,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "W": {
+      "file": "blue/W.png",
+      "unicode": "U+0057",
+      "width": 244,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "X": {
+      "file": "blue/X.png",
+      "unicode": "U+0058",
+      "width": 178,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Y": {
+      "file": "blue/Y.png",
+      "unicode": "U+0059",
+      "width": 194,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Z": {
+      "file": "blue/Z.png",
+      "unicode": "U+005A",
+      "width": 155,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "0": {
+      "file": "blue/0.png",
+      "unicode": "U+0030",
+      "width": 133,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "1": {
+      "file": "blue/1.png",
+      "unicode": "U+0031",
+      "width": 78,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "2": {
+      "file": "blue/2.png",
+      "unicode": "U+0032",
+      "width": 131,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "3": {
+      "file": "blue/3.png",
+      "unicode": "U+0033",
+      "width": 127,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "4": {
+      "file": "blue/4.png",
+      "unicode": "U+0034",
+      "width": 142,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "5": {
+      "file": "blue/5.png",
+      "unicode": "U+0035",
+      "width": 127,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "6": {
+      "file": "blue/6.png",
+      "unicode": "U+0036",
+      "width": 126,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "7": {
+      "file": "blue/7.png",
+      "unicode": "U+0037",
+      "width": 129,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "8": {
+      "file": "blue/8.png",
+      "unicode": "U+0038",
+      "width": 130,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "9": {
+      "file": "blue/9.png",
+      "unicode": "U+0039",
+      "width": 126,
+      "height": 224,
+      "baseline_y": 188
+    },
     ".": {
       "file": "blue/punct_period.png",
       "unicode": "U+002E",
@@ -544,11 +1052,6 @@
     "godot/shrek_cyrillic_combined.fnt",
     "godot/shrek_cyrillic_red_bold.fnt",
     "godot/shrek_cyrillic_paragraph.fnt"
-  ],
-  "windows_fonts": [
-    "windows_fonts/ShrekCyrillicBlue.ttf",
-    "windows_fonts/ShrekCyrillicCapitals.ttf",
-    "windows_fonts/ShrekCyrillicStorybook.ttf"
   ],
   "red_bold": {
     "А": {
@@ -782,6 +1285,258 @@
       "height": 224,
       "baseline_y": 188
     },
+    "A": {
+      "file": "red_bold/A.png",
+      "unicode": "U+0041",
+      "width": 208,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "B": {
+      "file": "red_bold/B.png",
+      "unicode": "U+0042",
+      "width": 175,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "C": {
+      "file": "red_bold/C.png",
+      "unicode": "U+0043",
+      "width": 185,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "D": {
+      "file": "red_bold/D.png",
+      "unicode": "U+0044",
+      "width": 201,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "E": {
+      "file": "red_bold/E.png",
+      "unicode": "U+0045",
+      "width": 174,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "F": {
+      "file": "red_bold/F.png",
+      "unicode": "U+0046",
+      "width": 135,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "G": {
+      "file": "red_bold/G.png",
+      "unicode": "U+0047",
+      "width": 191,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "H": {
+      "file": "red_bold/H.png",
+      "unicode": "U+0048",
+      "width": 205,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "I": {
+      "file": "red_bold/I.png",
+      "unicode": "U+0049",
+      "width": 98,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "J": {
+      "file": "red_bold/J.png",
+      "unicode": "U+004A",
+      "width": 94,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "K": {
+      "file": "red_bold/K.png",
+      "unicode": "U+004B",
+      "width": 200,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "L": {
+      "file": "red_bold/L.png",
+      "unicode": "U+004C",
+      "width": 164,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "M": {
+      "file": "red_bold/M.png",
+      "unicode": "U+004D",
+      "width": 245,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "N": {
+      "file": "red_bold/N.png",
+      "unicode": "U+004E",
+      "width": 205,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "O": {
+      "file": "red_bold/O.png",
+      "unicode": "U+004F",
+      "width": 200,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "P": {
+      "file": "red_bold/P.png",
+      "unicode": "U+0050",
+      "width": 178,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Q": {
+      "file": "red_bold/Q.png",
+      "unicode": "U+0051",
+      "width": 206,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "R": {
+      "file": "red_bold/R.png",
+      "unicode": "U+0052",
+      "width": 197,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "S": {
+      "file": "red_bold/S.png",
+      "unicode": "U+0053",
+      "width": 170,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "T": {
+      "file": "red_bold/T.png",
+      "unicode": "U+0054",
+      "width": 197,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "U": {
+      "file": "red_bold/U.png",
+      "unicode": "U+0055",
+      "width": 198,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "V": {
+      "file": "red_bold/V.png",
+      "unicode": "U+0056",
+      "width": 213,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "W": {
+      "file": "red_bold/W.png",
+      "unicode": "U+0057",
+      "width": 264,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "X": {
+      "file": "red_bold/X.png",
+      "unicode": "U+0058",
+      "width": 198,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Y": {
+      "file": "red_bold/Y.png",
+      "unicode": "U+0059",
+      "width": 214,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "Z": {
+      "file": "red_bold/Z.png",
+      "unicode": "U+005A",
+      "width": 175,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "0": {
+      "file": "red_bold/0.png",
+      "unicode": "U+0030",
+      "width": 153,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "1": {
+      "file": "red_bold/1.png",
+      "unicode": "U+0031",
+      "width": 98,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "2": {
+      "file": "red_bold/2.png",
+      "unicode": "U+0032",
+      "width": 151,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "3": {
+      "file": "red_bold/3.png",
+      "unicode": "U+0033",
+      "width": 147,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "4": {
+      "file": "red_bold/4.png",
+      "unicode": "U+0034",
+      "width": 162,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "5": {
+      "file": "red_bold/5.png",
+      "unicode": "U+0035",
+      "width": 147,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "6": {
+      "file": "red_bold/6.png",
+      "unicode": "U+0036",
+      "width": 146,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "7": {
+      "file": "red_bold/7.png",
+      "unicode": "U+0037",
+      "width": 149,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "8": {
+      "file": "red_bold/8.png",
+      "unicode": "U+0038",
+      "width": 150,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "9": {
+      "file": "red_bold/9.png",
+      "unicode": "U+0039",
+      "width": 146,
+      "height": 224,
+      "baseline_y": 188
+    },
     ".": {
       "file": "red_bold/punct_period.png",
       "unicode": "U+002E",
@@ -838,5 +1593,10 @@
       "height": 224,
       "baseline_y": 188
     }
-  }
+  },
+  "windows_fonts": [
+    "windows_fonts/ShrekCyrillicBlue.ttf",
+    "windows_fonts/ShrekCyrillicCapitals.ttf",
+    "windows_fonts/ShrekCyrillicStorybook.ttf"
+  ]
 }

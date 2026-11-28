@@ -16,6 +16,23 @@ RAW_DIR = WORKSPACE / "raw_sheets"
 
 ALPHABET = list("АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ")
 LOWER_ALPHABET = list("абвгдеёжзийклмнопрстуфхцчшщъыьэюя")
+LATIN_ALPHABET = list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+LATIN_LOWER = list("abcdefghijklmnopqrstuvwxyz")
+LATIN_UNIQUE = list("DFGIJLNQRSUVWYZ")
+LATIN_SHARED_MAP = {
+    "A": "А",
+    "B": "В",
+    "C": "С",
+    "E": "Е",
+    "H": "Н",
+    "K": "К",
+    "M": "М",
+    "O": "О",
+    "P": "Р",
+    "T": "Т",
+    "X": "Х",
+}
+DIGITS = list("0123456789")
 
 # Sheet layouts: (filename_key, rows, cols, letters)
 GRID_SPECS = [
@@ -27,7 +44,7 @@ GRID_SPECS = [
 
 # Letters with above-cap diacritics or below-baseline descenders in the blue font
 ABOVE_DIACRITIC = {"Ё": 1.18, "Й": 1.18}
-BELOW_DESCENDER = {"Ц": 1.14, "Щ": 1.14, "Д": 1.10}
+BELOW_DESCENDER = {"Ц": 1.14, "Щ": 1.14, "Д": 1.10, "Q": 1.12}
 
 # Punctuation 4x2 grid: (char, safe_filename, target_h, y_pos) on 224px canvas (baseline_y=188, cap_height=152)
 PUNCTUATION_SPECS = [
@@ -343,6 +360,31 @@ def build_previews(capitals: dict, blues: dict):
     draw_blue_line("ЖИЛА-БЫЛА ПРИНЦЕССА!", 70, 360, scale=0.41)
     page.convert("RGB").save(PREVIEW_DIR / "sample_storybook_preview.png", "PNG")
 
+    # 4. Latin + Digits showcase (capitals + blue)
+    ld_order = LATIN_ALPHABET + DIGITS
+    cols4, rows4 = 6, 6
+    w4 = margin * 2 + cols4 * tile + (cols4 - 1) * gap
+    h4 = margin * 2 + rows4 * tile + (rows4 - 1) * gap
+    bg4 = make_parchment(w4, h4)
+    for idx, ch in enumerate(ld_order):
+        r, c = divmod(idx, cols4)
+        im = capitals[ch].resize((tile, tile), Image.Resampling.LANCZOS)
+        bg4.alpha_composite(im, (margin + c * (tile + gap), margin + r * (tile + gap)))
+    bg4.convert("RGB").save(PREVIEW_DIR / "latin_digits_capitals_sheet.png", "PNG")
+
+    w5 = margin * 2 + cols4 * cell_w + (cols4 - 1) * gap
+    h5 = margin * 2 + rows4 * cell_h + (rows4 - 1) * gap
+    bg5 = make_parchment(w5, h5)
+    for idx, ch in enumerate(ld_order):
+        r, c = divmod(idx, cols4)
+        im = blues[ch]
+        scale = min(1.0, (cell_w - 10) / max(1, im.size[0]), (cell_h - 10) / max(1, im.size[1]))
+        im_s = im.resize((int(im.size[0] * scale), int(im.size[1] * scale)), Image.Resampling.LANCZOS)
+        ox = margin + c * (cell_w + gap) + (cell_w - im_s.size[0]) // 2
+        oy = margin + r * (cell_h + gap) + (cell_h - im_s.size[1]) // 2
+        bg5.alpha_composite(im_s, (ox, oy))
+    bg5.convert("RGB").save(PREVIEW_DIR / "latin_digits_blue_sheet.png", "PNG")
+
 
 def main():
     ensure_dirs()
@@ -379,6 +421,44 @@ def main():
             blues[ch] = glyph
             glyph.save(BLUE_DIR / f"{fname}.png", "PNG")
 
+    # Slice illuminated Latin (3x3 + 3x2) and Digits (5x2)
+    for key, rows, cols, letters in [
+        ("latin1", 3, 3, list("DFGIJLNQR")),
+        ("latin2", 2, 3, list("SUVWYZ")),
+        ("digits", 2, 5, DIGITS),
+    ]:
+        if key in cfg["capitals"]:
+            src = Path(cfg["capitals"][key])
+            shutil.copy2(src, RAW_DIR / f"capitals_{key}{src.suffix}")
+            cells = slice_grid(src, rows, cols, detect_gutters=True)
+            for ch, cell in zip(letters, cells):
+                tile = extract_capital_tile(cell, target_size=256)
+                capitals[ch] = tile
+                tile.save(CAPITALS_DIR / f"{ch}.png", "PNG")
+
+    # Slice blue Latin (5x3) and Digits (5x2)
+    for key, rows, cols, letters in [
+        ("latin", 3, 5, LATIN_UNIQUE),
+        ("digits", 2, 5, DIGITS),
+    ]:
+        if key in cfg["blue"]:
+            src = Path(cfg["blue"][key])
+            shutil.copy2(src, RAW_DIR / f"blue_{key}{src.suffix}")
+            cells = slice_grid(src, rows, cols)
+            for ch, cell in zip(letters, cells):
+                glyph = extract_blue_glyph(cell, ch)
+                blues[ch] = glyph
+                glyph.save(BLUE_DIR / f"{ch}.png", "PNG")
+
+    # Save shared Latin lookalikes (A, B, C, E, H, K, M, O, P, T, X) as individual PNGs for Godot sprites
+    for lat_ch, cyr_ch in LATIN_SHARED_MAP.items():
+        if cyr_ch in capitals:
+            capitals[lat_ch] = capitals[cyr_ch]
+            capitals[lat_ch].save(CAPITALS_DIR / f"{lat_ch}.png", "PNG")
+        if cyr_ch in blues:
+            blues[lat_ch] = blues[cyr_ch]
+            blues[lat_ch].save(BLUE_DIR / f"{lat_ch}.png", "PNG")
+
     # Optional per-letter overrides if any single letter was regenerated
     for style_name, target_dict, target_dir, extractor in [
         ("capitals_overrides", capitals, CAPITALS_DIR, lambda im, ch: extract_capital_tile(im, 256)),
@@ -391,15 +471,29 @@ def main():
             out_name = PUNCT_FILENAMES.get(ch, ch)
             processed.save(target_dir / f"{out_name}.png", "PNG")
 
-    # Build Godot BMFont (.fnt + .png) files
+    # Build Godot BMFont (.fnt + .png) files (avoid duplicating shared Latin lookalikes in atlas)
+    unique_cap_map = {ch: capitals[ch] for ch in ALPHABET + LATIN_UNIQUE + DIGITS if ch in capitals}
+    unique_blue_map = {
+        ch: blues[ch]
+        for ch in ALPHABET + LATIN_UNIQUE + DIGITS + [p for p, _, _, _ in PUNCTUATION_SPECS]
+        if ch in blues
+    }
+
     lower_to_upper = {lo: up for up, lo in zip(ALPHABET, LOWER_ALPHABET)}
-    blue_aliases = dict(lower_to_upper)
+    cap_aliases = dict(lower_to_upper)
+    for lat_up, lat_lo in zip(LATIN_ALPHABET, LATIN_LOWER):
+        src_ch = LATIN_SHARED_MAP.get(lat_up, lat_up)
+        if lat_up != src_ch:
+            cap_aliases[lat_up] = src_ch
+        cap_aliases[lat_lo] = src_ch
+
+    blue_aliases = dict(cap_aliases)
     blue_aliases["—"] = "-"
     blue_aliases["–"] = "-"
 
     pack_bmfont(
         "shrek_cyrillic_blue",
-        blues,
+        unique_blue_map,
         line_height=224,
         base=188,
         space_advance=72,
@@ -408,21 +502,32 @@ def main():
     )
     pack_bmfont(
         "shrek_cyrillic_capitals",
-        capitals,
+        unique_cap_map,
         line_height=256,
         base=256,
         space_advance=128,
         out_dir=GODOT_DIR,
-        extra_aliases=lower_to_upper,
+        extra_aliases=cap_aliases,
     )
-    # Combined font: Uppercase -> illuminated drop-caps, Lowercase & punctuation -> blue uniform glyphs
+    # Combined font: Uppercase + Digits -> illuminated drop-caps, Lowercase & punctuation -> blue uniform glyphs
     combined_map = {}
     for up, lo in zip(ALPHABET, LOWER_ALPHABET):
         combined_map[up] = capitals[up]
         combined_map[lo] = blues[up]
+    for up, lo in zip(LATIN_UNIQUE, [c.lower() for c in LATIN_UNIQUE]):
+        combined_map[up] = capitals[up]
+        combined_map[lo] = blues[up]
+    for d in DIGITS:
+        combined_map[d] = capitals[d]
     for ch, _, _, _ in PUNCTUATION_SPECS:
         if ch in blues:
             combined_map[ch] = blues[ch]
+    combined_aliases = {}
+    for lat_up, cyr_up in LATIN_SHARED_MAP.items():
+        combined_aliases[lat_up] = cyr_up
+        combined_aliases[lat_up.lower()] = cyr_up.lower()
+    combined_aliases["—"] = "-"
+    combined_aliases["–"] = "-"
     pack_bmfont(
         "shrek_cyrillic_combined",
         combined_map,
@@ -430,15 +535,18 @@ def main():
         base=220,
         space_advance=72,
         out_dir=GODOT_DIR,
-        extra_aliases={"—": "-", "–": "-"},
+        extra_aliases=combined_aliases,
     )
 
     # Save manifest.json for Godot scripting convenience
-    blue_keys = ALPHABET + [ch for ch, _, _, _ in PUNCTUATION_SPECS if ch in blues]
+    all_cap_keys = ALPHABET + LATIN_ALPHABET + DIGITS
+    all_blue_keys = all_cap_keys + [ch for ch, _, _, _ in PUNCTUATION_SPECS if ch in blues]
     manifest = {
         "alphabet": ALPHABET,
+        "latin": LATIN_ALPHABET,
+        "digits": DIGITS,
         "punctuation": [ch for ch, _, _, _ in PUNCTUATION_SPECS if ch in blues],
-        "count": {"capitals": len(capitals), "blue": len(blue_keys)},
+        "count": {"capitals": len(all_cap_keys), "blue": len(all_blue_keys)},
         "capitals": {
             ch: {
                 "file": f"capitals/{ch}.png",
@@ -446,7 +554,7 @@ def main():
                 "width": capitals[ch].size[0],
                 "height": capitals[ch].size[1],
             }
-            for ch in ALPHABET
+            for ch in all_cap_keys
         },
         "blue": {
             ch: {
@@ -456,7 +564,7 @@ def main():
                 "height": blues[ch].size[1],
                 "baseline_y": 188,
             }
-            for ch in blue_keys
+            for ch in all_blue_keys
         },
         "godot_fonts": [
             "godot/shrek_cyrillic_blue.fnt",
