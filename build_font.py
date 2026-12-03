@@ -61,7 +61,11 @@ PARENS_SPECS = [
     ("(", "punct_lparen", 168, 32),
     (")", "punct_rparen", 168, 32),
 ]
-PUNCTUATION_SPECS = BASE_PUNCTUATION_SPECS + PARENS_SPECS
+QUOTES_SPECS = [
+    ("'", "punct_squote", 54, 34),
+    ('"', "punct_dquote", 54, 34),
+]
+PUNCTUATION_SPECS = BASE_PUNCTUATION_SPECS + PARENS_SPECS + QUOTES_SPECS
 PUNCT_FILENAMES = {ch: fname for ch, fname, _, _ in PUNCTUATION_SPECS}
 PUNCT_METRICS = {ch: (th, yp) for ch, _, th, yp in PUNCTUATION_SPECS}
 
@@ -447,6 +451,15 @@ def main():
             blues[ch] = glyph
             glyph.save(BLUE_DIR / f"{fname}.png", "PNG")
 
+    # Slice 2x1 blue quotes sheet: ' "
+    if "quotes" in cfg["blue"] or (RAW_DIR / "blue_quotes.jpg").exists():
+        quotes_src = resolve_sheet(cfg["blue"].get("quotes"), "blue_quotes.jpg")
+        quotes_cells = slice_grid(quotes_src, 1, 2)
+        for (ch, fname, _, _), cell in zip(QUOTES_SPECS, quotes_cells):
+            glyph = extract_blue_glyph(cell, ch)
+            blues[ch] = glyph
+            glyph.save(BLUE_DIR / f"{fname}.png", "PNG")
+
     # Slice illuminated Latin (3x3 + 3x2) and Digits (5x2)
     for key, rows, cols, letters in [
         ("latin1", 3, 3, list("DFGIJLNQR")),
@@ -516,6 +529,11 @@ def main():
     blue_aliases["–"] = "-"
     blue_aliases["−"] = "-"
     blue_aliases["‐"] = "-"
+    blue_aliases["‘"] = "'"
+    blue_aliases["’"] = "'"
+    blue_aliases["“"] = '"'
+    blue_aliases["”"] = '"'
+    blue_aliases["„"] = '"'
 
     pack_bmfont(
         "shrek_cyrillic_blue",
@@ -556,6 +574,11 @@ def main():
     combined_aliases["–"] = "-"
     combined_aliases["−"] = "-"
     combined_aliases["‐"] = "-"
+    combined_aliases["‘"] = "'"
+    combined_aliases["’"] = "'"
+    combined_aliases["“"] = '"'
+    combined_aliases["”"] = '"'
+    combined_aliases["„"] = '"'
     pack_bmfont(
         "shrek_cyrillic_combined",
         combined_map,

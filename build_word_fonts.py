@@ -57,6 +57,8 @@ PUNCT_FILES = {
     "#": "punct_hash.png",
     "(": "punct_lparen.png",
     ")": "punct_rparen.png",
+    "'": "punct_squote.png",
+    '"': "punct_dquote.png",
 }
 
 UPM = 1000
@@ -681,6 +683,10 @@ def main():
     cmap_1[ord("–")] = f"uni{ord('-'):04X}"
     cmap_1[ord("−")] = f"uni{ord('-'):04X}"
     cmap_1[ord("‐")] = f"uni{ord('-'):04X}"
+    for q_alias in ("‘", "’"):
+        cmap_1[ord(q_alias)] = f"uni{ord(chr(39)):04X}"
+    for dq_alias in ("“", "”", "„"):
+        cmap_1[ord(dq_alias)] = f"uni{ord(chr(34)):04X}"
 
     f1 = save_with_lock_fallback(
         "ShrekCyrillicBlue.ttf",
@@ -885,6 +891,10 @@ def main():
     cmap_3[ord("–")] = f"punct_{ord('-'):04X}"
     cmap_3[ord("−")] = f"punct_{ord('-'):04X}"
     cmap_3[ord("‐")] = f"punct_{ord('-'):04X}"
+    for q_alias in ("‘", "’"):
+        cmap_3[ord(q_alias)] = f"punct_{ord(chr(39)):04X}"
+    for dq_alias in ("“", "”", "„"):
+        cmap_3[ord(dq_alias)] = f"punct_{ord(chr(34)):04X}"
 
     f3 = save_with_lock_fallback(
         "ShrekCyrillicStorybook.ttf",
@@ -913,7 +923,7 @@ def main():
         "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ",
         "ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789",
         "Однажды, в далёком царстве: жила-была принцесса!",
-        "Once upon a time (2026): . , ! ? - : ; # ( )",
+        'Once upon a time (2026): . , ! ? - : ; # ( ) \' "test"',
         "Цифры и знаки (0-9): 0 1 2 3 4 5 6 7 8 9 — тест!",
     ]
     y = 40

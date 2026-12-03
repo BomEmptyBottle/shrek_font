@@ -211,6 +211,11 @@ def main():
     red_aliases["–"] = "-"
     red_aliases["−"] = "-"
     red_aliases["‐"] = "-"
+    red_aliases["‘"] = "'"
+    red_aliases["’"] = "'"
+    red_aliases["“"] = '"'
+    red_aliases["”"] = '"'
+    red_aliases["„"] = '"'
 
     pack_bmfont(
         "shrek_cyrillic_red_bold",
@@ -243,6 +248,11 @@ def main():
     para_aliases["–"] = "-"
     para_aliases["−"] = "-"
     para_aliases["‐"] = "-"
+    para_aliases["‘"] = "'"
+    para_aliases["’"] = "'"
+    para_aliases["“"] = '"'
+    para_aliases["”"] = '"'
+    para_aliases["„"] = '"'
 
     pack_bmfont(
         "shrek_cyrillic_paragraph",
