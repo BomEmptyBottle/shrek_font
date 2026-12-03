@@ -21,7 +21,7 @@ from build_font import (
     pack_bmfont,
 )
 
-WORKSPACE = Path(r"m:\dev\font-maker")
+WORKSPACE = Path(__file__).resolve().parent
 BLUE_DIR = EXPORT_DIR / "blue"
 CAPITALS_DIR = EXPORT_DIR / "capitals"
 RED_BOLD_DIR = EXPORT_DIR / "red_bold"
@@ -80,9 +80,9 @@ def make_red_bold_glyph(src_png: Path, pad_x: int = 10, rx: int = 5, ry: int = 3
 
 
 def build_red_bold_previews(capitals: dict, blues: dict, red_bolds: dict):
-    # 1. Red Bold 41-glyph showcase (7 columns x 6 rows)
+    # 1. Red Bold 43-glyph showcase (8 columns x 6 rows)
     order = ALPHABET + [ch for ch, _, _, _ in PUNCTUATION_SPECS]
-    cols, rows = 7, 6
+    cols, rows = 8, 6
     cell_w, cell_h = 195, 180
     gap = 24
     margin = 48
@@ -209,6 +209,8 @@ def main():
         red_aliases[lat_lo] = src_ch
     red_aliases["—"] = "-"
     red_aliases["–"] = "-"
+    red_aliases["−"] = "-"
+    red_aliases["‐"] = "-"
 
     pack_bmfont(
         "shrek_cyrillic_red_bold",
@@ -239,6 +241,8 @@ def main():
         para_aliases[lat_up.lower()] = cyr_up.lower()
     para_aliases["—"] = "-"
     para_aliases["–"] = "-"
+    para_aliases["−"] = "-"
+    para_aliases["‐"] = "-"
 
     pack_bmfont(
         "shrek_cyrillic_paragraph",

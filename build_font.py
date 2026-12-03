@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-WORKSPACE = Path(r"m:\dev\font-maker")
+WORKSPACE = Path(__file__).resolve().parent
 EXPORT_DIR = WORKSPACE / "export"
 CAPITALS_DIR = EXPORT_DIR / "capitals"
 BLUE_DIR = EXPORT_DIR / "blue"
@@ -47,7 +47,7 @@ ABOVE_DIACRITIC = {"Ё": 1.18, "Й": 1.18}
 BELOW_DESCENDER = {"Ц": 1.14, "Щ": 1.14, "Д": 1.10, "Q": 1.12}
 
 # Punctuation 4x2 grid: (char, safe_filename, target_h, y_pos) on 224px canvas (baseline_y=188, cap_height=152)
-PUNCTUATION_SPECS = [
+BASE_PUNCTUATION_SPECS = [
     (".", "punct_period", 34, 154),
     (",", "punct_comma", 56, 154),
     ("!", "punct_exclamation", 152, 36),
@@ -57,6 +57,11 @@ PUNCTUATION_SPECS = [
     (";", "punct_semicolon", 132, 76),
     ("#", "punct_hash", 148, 38),
 ]
+PARENS_SPECS = [
+    ("(", "punct_lparen", 168, 32),
+    (")", "punct_rparen", 168, 32),
+]
+PUNCTUATION_SPECS = BASE_PUNCTUATION_SPECS + PARENS_SPECS
 PUNCT_FILENAMES = {ch: fname for ch, fname, _, _ in PUNCTUATION_SPECS}
 PUNCT_METRICS = {ch: (th, yp) for ch, _, th, yp in PUNCTUATION_SPECS}
 
@@ -317,9 +322,9 @@ def build_previews(capitals: dict, blues: dict):
         bg.alpha_composite(im, (margin + c * (tile + gap), margin + r * (tile + gap)))
     bg.convert("RGB").save(PREVIEW_DIR / "alphabet_capitals_sheet.png", "PNG")
 
-    # 2. Blue full alphabet + punctuation sheet (7 columns x 6 rows = 42 cells for 41 glyphs)
+    # 2. Blue full alphabet + punctuation sheet (8 columns x 6 rows = 48 cells for 43 glyphs)
     blue_order = ALPHABET + [ch for ch, _, _, _ in PUNCTUATION_SPECS]
-    cols2, rows2 = 7, 6
+    cols2, rows2 = 8, 6
     cell_w, cell_h = 190, 180
     w2 = margin * 2 + cols2 * cell_w + (cols2 - 1) * gap
     h2 = margin * 2 + rows2 * cell_h + (rows2 - 1) * gap
@@ -386,6 +391,21 @@ def build_previews(capitals: dict, blues: dict):
     bg5.convert("RGB").save(PREVIEW_DIR / "latin_digits_blue_sheet.png", "PNG")
 
 
+def resolve_sheet(cfg_val: str | None, raw_name: str) -> Path:
+    """Resolve source sheet path, falling back to raw_sheets/ when running cross-platform."""
+    raw_fallback = RAW_DIR / raw_name
+    if cfg_val:
+        p = Path(cfg_val)
+        if not p.is_absolute():
+            p = WORKSPACE / p
+        if p.exists():
+            dst = RAW_DIR / f"{Path(raw_name).stem}{p.suffix}"
+            if p.resolve() != dst.resolve():
+                shutil.copy2(p, dst)
+            return p
+    return raw_fallback
+
+
 def main():
     ensure_dirs()
     config_path = WORKSPACE / "sheets_config.json"
@@ -395,16 +415,14 @@ def main():
     blues = {}
 
     for key, rows, cols, letters in GRID_SPECS:
-        cap_src = Path(cfg["capitals"][key])
-        shutil.copy2(cap_src, RAW_DIR / f"capitals_{key}{cap_src.suffix}")
+        cap_src = resolve_sheet(cfg["capitals"].get(key), f"capitals_{key}.jpg")
         cap_cells = slice_grid(cap_src, rows, cols, detect_gutters=True)
         for ch, cell in zip(letters, cap_cells):
             tile = extract_capital_tile(cell, target_size=256)
             capitals[ch] = tile
             tile.save(CAPITALS_DIR / f"{ch}.png", "PNG")
 
-        blue_src = Path(cfg["blue"][key])
-        shutil.copy2(blue_src, RAW_DIR / f"blue_{key}{blue_src.suffix}")
+        blue_src = resolve_sheet(cfg["blue"].get(key), f"blue_{key}.jpg")
         blue_cells = slice_grid(blue_src, rows, cols)
         for ch, cell in zip(letters, blue_cells):
             glyph = extract_blue_glyph(cell, ch)
@@ -412,11 +430,19 @@ def main():
             glyph.save(BLUE_DIR / f"{ch}.png", "PNG")
 
     # Slice 4x2 blue punctuation sheet
-    if "punctuation" in cfg["blue"]:
-        punct_src = Path(cfg["blue"]["punctuation"])
-        shutil.copy2(punct_src, RAW_DIR / f"blue_punctuation{punct_src.suffix}")
+    if "punctuation" in cfg["blue"] or (RAW_DIR / "blue_punctuation.jpg").exists():
+        punct_src = resolve_sheet(cfg["blue"].get("punctuation"), "blue_punctuation.jpg")
         punct_cells = slice_grid(punct_src, 2, 4)
-        for (ch, fname, _, _), cell in zip(PUNCTUATION_SPECS, punct_cells):
+        for (ch, fname, _, _), cell in zip(BASE_PUNCTUATION_SPECS, punct_cells):
+            glyph = extract_blue_glyph(cell, ch)
+            blues[ch] = glyph
+            glyph.save(BLUE_DIR / f"{fname}.png", "PNG")
+
+    # Slice 2x1 blue parentheses sheet: ( )
+    if "parens" in cfg["blue"] or (RAW_DIR / "blue_parens.jpg").exists():
+        parens_src = resolve_sheet(cfg["blue"].get("parens"), "blue_parens.jpg")
+        parens_cells = slice_grid(parens_src, 1, 2)
+        for (ch, fname, _, _), cell in zip(PARENS_SPECS, parens_cells):
             glyph = extract_blue_glyph(cell, ch)
             blues[ch] = glyph
             glyph.save(BLUE_DIR / f"{fname}.png", "PNG")
@@ -427,9 +453,8 @@ def main():
         ("latin2", 2, 3, list("SUVWYZ")),
         ("digits", 2, 5, DIGITS),
     ]:
-        if key in cfg["capitals"]:
-            src = Path(cfg["capitals"][key])
-            shutil.copy2(src, RAW_DIR / f"capitals_{key}{src.suffix}")
+        if key in cfg["capitals"] or (RAW_DIR / f"capitals_{key}.jpg").exists():
+            src = resolve_sheet(cfg["capitals"].get(key), f"capitals_{key}.jpg")
             cells = slice_grid(src, rows, cols, detect_gutters=True)
             for ch, cell in zip(letters, cells):
                 tile = extract_capital_tile(cell, target_size=256)
@@ -441,9 +466,8 @@ def main():
         ("latin", 3, 5, LATIN_UNIQUE),
         ("digits", 2, 5, DIGITS),
     ]:
-        if key in cfg["blue"]:
-            src = Path(cfg["blue"][key])
-            shutil.copy2(src, RAW_DIR / f"blue_{key}{src.suffix}")
+        if key in cfg["blue"] or (RAW_DIR / f"blue_{key}.jpg").exists():
+            src = resolve_sheet(cfg["blue"].get(key), f"blue_{key}.jpg")
             cells = slice_grid(src, rows, cols)
             for ch, cell in zip(letters, cells):
                 glyph = extract_blue_glyph(cell, ch)
@@ -490,6 +514,8 @@ def main():
     blue_aliases = dict(cap_aliases)
     blue_aliases["—"] = "-"
     blue_aliases["–"] = "-"
+    blue_aliases["−"] = "-"
+    blue_aliases["‐"] = "-"
 
     pack_bmfont(
         "shrek_cyrillic_blue",
@@ -528,6 +554,8 @@ def main():
         combined_aliases[lat_up.lower()] = cyr_up.lower()
     combined_aliases["—"] = "-"
     combined_aliases["–"] = "-"
+    combined_aliases["−"] = "-"
+    combined_aliases["‐"] = "-"
     pack_bmfont(
         "shrek_cyrillic_combined",
         combined_map,

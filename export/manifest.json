@@ -82,12 +82,14 @@
     "-",
     ":",
     ";",
-    "#"
+    "#",
+    "(",
+    ")"
   ],
   "count": {
     "capitals": 69,
-    "blue": 77,
-    "red_bold": 77
+    "blue": 79,
+    "red_bold": 79
   },
   "capitals": {
     "А": {
@@ -1044,6 +1046,20 @@
       "width": 160,
       "height": 224,
       "baseline_y": 188
+    },
+    "(": {
+      "file": "blue/punct_lparen.png",
+      "unicode": "U+0028",
+      "width": 73,
+      "height": 224,
+      "baseline_y": 188
+    },
+    ")": {
+      "file": "blue/punct_rparen.png",
+      "unicode": "U+0029",
+      "width": 73,
+      "height": 224,
+      "baseline_y": 188
     }
   },
   "godot_fonts": [
@@ -1590,6 +1606,20 @@
       "file": "red_bold/punct_hash.png",
       "unicode": "U+0023",
       "width": 180,
+      "height": 224,
+      "baseline_y": 188
+    },
+    "(": {
+      "file": "red_bold/punct_lparen.png",
+      "unicode": "U+0028",
+      "width": 93,
+      "height": 224,
+      "baseline_y": 188
+    },
+    ")": {
+      "file": "red_bold/punct_rparen.png",
+      "unicode": "U+0029",
+      "width": 93,
       "height": 224,
       "baseline_y": 188
     }

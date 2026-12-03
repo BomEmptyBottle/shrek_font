@@ -1,7 +1,7 @@
 info face="shrek_cyrillic_red_bold" size=224 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=1,1 outline=0
 common lineHeight=224 base=188 scaleW=2520 scaleH=1920 pages=1 packed=0 alphaChnl=0 redChnl=4 greenChnl=4 blueChnl=4
 page id=0 file="shrek_cyrillic_red_bold.png"
-chars count=139
+chars count=143
 char id=32    x=0     y=0     width=0    height=0    xoffset=0    yoffset=0    xadvance=72   page=0 chnl=15
 char id=1040  x=8     y=8     width=208  height=224  xoffset=0    yoffset=0    xadvance=198  page=0 chnl=15
 char id=1041  x=288   y=8     width=176  height=224  xoffset=0    yoffset=0    xadvance=166  page=0 chnl=15
@@ -69,6 +69,8 @@ char id=45    x=2248  y=1448  width=143  height=224  xoffset=0    yoffset=0    x
 char id=58    x=8     y=1688  width=86   height=224  xoffset=0    yoffset=0    xadvance=76   page=0 chnl=15
 char id=59    x=288   y=1688  width=83   height=224  xoffset=0    yoffset=0    xadvance=73   page=0 chnl=15
 char id=35    x=568   y=1688  width=180  height=224  xoffset=0    yoffset=0    xadvance=170  page=0 chnl=15
+char id=40    x=848   y=1688  width=93   height=224  xoffset=0    yoffset=0    xadvance=83   page=0 chnl=15
+char id=41    x=1128  y=1688  width=93   height=224  xoffset=0    yoffset=0    xadvance=83   page=0 chnl=15
 char id=1072  x=8     y=8     width=208  height=224  xoffset=0    yoffset=0    xadvance=198  page=0 chnl=15
 char id=1073  x=288   y=8     width=176  height=224  xoffset=0    yoffset=0    xadvance=166  page=0 chnl=15
 char id=1074  x=568   y=8     width=175  height=224  xoffset=0    yoffset=0    xadvance=165  page=0 chnl=15
@@ -141,3 +143,5 @@ char id=121   x=288   y=1208  width=214  height=224  xoffset=0    yoffset=0    x
 char id=122   x=568   y=1208  width=175  height=224  xoffset=0    yoffset=0    xadvance=165  page=0 chnl=15
 char id=8212  x=2248  y=1448  width=143  height=224  xoffset=0    yoffset=0    xadvance=133  page=0 chnl=15
 char id=8211  x=2248  y=1448  width=143  height=224  xoffset=0    yoffset=0    xadvance=133  page=0 chnl=15
+char id=8722  x=2248  y=1448  width=143  height=224  xoffset=0    yoffset=0    xadvance=133  page=0 chnl=15
+char id=8208  x=2248  y=1448  width=143  height=224  xoffset=0    yoffset=0    xadvance=133  page=0 chnl=15

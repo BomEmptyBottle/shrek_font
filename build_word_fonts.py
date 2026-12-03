@@ -19,7 +19,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.svgLib.path import SVGPath
 from fontTools.ttLib import TTFont
 
-WORKSPACE = Path(r"m:\dev\font-maker")
+WORKSPACE = Path(__file__).resolve().parent
 EXPORT_DIR = WORKSPACE / "export"
 CAPITALS_DIR = EXPORT_DIR / "capitals"
 BLUE_DIR = EXPORT_DIR / "blue"
@@ -55,6 +55,8 @@ PUNCT_FILES = {
     ":": "punct_colon.png",
     ";": "punct_semicolon.png",
     "#": "punct_hash.png",
+    "(": "punct_lparen.png",
+    ")": "punct_rparen.png",
 }
 
 UPM = 1000
@@ -103,6 +105,17 @@ def nearest_medieval_rgba(r: int, g: int, b: int):
     return (best[0] / 255.0, best[1] / 255.0, best[2] / 255.0, 1.0)
 
 
+def vtracer_png_to_svg(png_bytes: bytes, colormode: str = "binary", **kwargs) -> str:
+    """Compat wrapper supporting both vtracer 0.6.x and 1.0+."""
+    if hasattr(vtracer, "convert_raw_image_to_svg"):
+        return vtracer.convert_raw_image_to_svg(
+            png_bytes, img_format="png", colormode=colormode, **kwargs
+        )
+    clustering = "bw" if colormode == "binary" else "color-cluster"
+    cfg = vtracer.Config(clustering=clustering, **kwargs)
+    return vtracer.convert_bytes(png_bytes, config=cfg, format="png")
+
+
 def png_to_svg_paths(png_path: Path):
     """Trace an RGBA glyph PNG (dark ink on transparent) into SVG path strings using vtracer."""
     im = Image.open(png_path).convert("RGBA")
@@ -118,9 +131,8 @@ def png_to_svg_paths(png_path: Path):
 
     buf = io.BytesIO()
     bw_img.save(buf, format="PNG")
-    svg_str = vtracer.convert_raw_image_to_svg(
+    svg_str = vtracer_png_to_svg(
         buf.getvalue(),
-        img_format="png",
         colormode="binary",
         hierarchical="stacked",
         mode="spline",
@@ -236,9 +248,8 @@ def trace_capital_to_colr_layers(
 
     buf = io.BytesIO()
     im_q.save(buf, format="PNG")
-    svg_str = vtracer.convert_raw_image_to_svg(
+    svg_str = vtracer_png_to_svg(
         buf.getvalue(),
-        img_format="png",
         colormode="color",
         hierarchical="stacked",
         mode="spline",
@@ -668,6 +679,8 @@ def main():
         cmap_1[ord(ch)] = gname
     cmap_1[ord("—")] = f"uni{ord('-'):04X}"
     cmap_1[ord("–")] = f"uni{ord('-'):04X}"
+    cmap_1[ord("−")] = f"uni{ord('-'):04X}"
+    cmap_1[ord("‐")] = f"uni{ord('-'):04X}"
 
     f1 = save_with_lock_fallback(
         "ShrekCyrillicBlue.ttf",
@@ -870,6 +883,8 @@ def main():
 
     cmap_3[ord("—")] = f"punct_{ord('-'):04X}"
     cmap_3[ord("–")] = f"punct_{ord('-'):04X}"
+    cmap_3[ord("−")] = f"punct_{ord('-'):04X}"
+    cmap_3[ord("‐")] = f"punct_{ord('-'):04X}"
 
     f3 = save_with_lock_fallback(
         "ShrekCyrillicStorybook.ttf",
@@ -898,8 +913,8 @@ def main():
         "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ",
         "ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789",
         "Однажды, в далёком царстве: жила-была принцесса!",
-        "Once upon a time 2026: . , ! ? - : ; #",
-        "Цифры и знаки: 0 1 2 3 4 5 6 7 8 9 — тест!",
+        "Once upon a time (2026): . , ! ? - : ; # ( )",
+        "Цифры и знаки (0-9): 0 1 2 3 4 5 6 7 8 9 — тест!",
     ]
     y = 40
     for line in lines:
